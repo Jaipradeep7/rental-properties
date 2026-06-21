@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NestIndia — Premium Homes for Rent</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9963A;
+    --gold-light: #F0D89C;
+    --gold-dark: #8A6520;
+    --ink: #1A1614;
+    --ink-muted: #5C534D;
+    --cream: #FBF8F3;
+    --cream-dark: #F0EBE2;
+    --white: #FFFFFF;
+    --border: rgba(201,150,58,0.18);
+    --border-strong: rgba(201,150,58,0.35);
+    --tag-bg: rgba(201,150,58,0.12);
+    --shadow-card: 0 2px 20px rgba(26,22,20,0.08);
+    --shadow-hover: 0 8px 40px rgba(26,22,20,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink-muted); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1A1614 0%, #2C2318 50%, #1A1614 100%);
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9963A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    color: var(--white);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.62);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    background: var(--white);
+    border-radius: 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    max-width: 700px;
+    width: 100%;
+    overflow: hidden;
+    border: 1.5px solid var(--border-strong);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  }
+  .search-bar input, .search-bar select {
+    border: none;
+    outline: none;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: transparent;
+    flex: 1;
+  }
+  .search-bar select { border-left: 1px solid var(--border); max-width: 160px; }
+  .search-btn {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--gold-dark); }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,150,58,0.2);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* FILTERS */
+  .filters-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  .filter-label { font-size: 0.8rem; color: var(--ink-muted); font-weight: 500; margin-right: 0.4rem; }
+  .filter-chip {
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--ink-muted);
+    padding: 0.38rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+  }
+  .filter-chip:hover, .filter-chip.active {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+  }
+
+  /* SECTION */
+  .section { padding: 3rem 2rem; max-width: 1400px; margin: 0 auto; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-sub { font-size: 0.875rem; color: var(--ink-muted); margin-top: 0.3rem; }
+  .view-all { font-size: 0.8rem; color: var(--gold); font-weight: 600; text-decoration: none; letter-spacing: 0.5px; }
+
+  /* PROPERTY GRID */
+  .prop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* PROPERTY CARD */
+  .prop-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .prop-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+  .prop-img-wrap {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8e2d9 0%, #d5cfc4 100%);
+  }
+  .prop-img-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+    animation: shimmer 1.6s infinite;
+    z-index: 0;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .prop-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s, opacity 0.3s;
+    position: relative; z-index: 1;
+    opacity: 0;
+  }
+  .prop-img-wrap img.loaded {
+    opacity: 1;
+  }
+  .prop-card:hover .prop-img-wrap img { transform: scale(1.05); }
+
+  .prop-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+  }
+  .prop-badge.featured { background: var(--ink); }
+  .prop-wishlist {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+    border: none;
+  }
+  .prop-wishlist:hover { transform: scale(1.15); }
+
+  .prop-body { padding: 1.1rem 1.2rem 1.3rem; }
+  .prop-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+  }
+  .prop-price span { font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--ink-muted); font-weight: 400; }
+  .prop-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0.3rem 0 0.15rem;
+    line-height: 1.35;
+  }
+  .prop-location { font-size: 0.8rem; color: var(--ink-muted); display: flex; align-items: center; gap: 4px; }
+  .prop-location::before { content: '📍'; font-size: 0.75rem; }
+  .prop-divider { border: none; border-top: 1px solid var(--border); margin: 0.85rem 0; }
+  .prop-amenities { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .prop-amenity { font-size: 0.78rem; color: var(--ink-muted); display: flex; align-items: center; gap: 4px; }
+  .prop-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; }
+  .prop-tag {
+    font-size: 0.7rem;
+    background: var(--tag-bg);
+    color: var(--gold-dark);
+    padding: 3px 9px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+  .prop-rating { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.5rem; }
+  .prop-rating span { color: #F0A500; }
+
+  /* FEATURED STRIP */
+  .featured-strip {
+    background: linear-gradient(90deg, #1A1614, #2C2318);
+    margin: 0;
+    padding: 3.5rem 2rem;
+  }
+  .featured-strip .section { padding: 0; }
+
+  /* CITY PILLS */
+  .city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 0;
+  }
+  .city-pill {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .city-pill:hover { border-color: var(--gold); background: var(--tag-bg); }
+  .city-pill-emoji { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+  .city-pill-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .city-pill-count { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .contact-section p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; }
+  .contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #100E0C;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.8rem 2rem;
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* DETAIL MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+  .modal-body { padding: 1.8rem; }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.9);
+    border: none; width: 36px; height: 36px;
+    border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--gold-dark);
+  }
+  .modal-title { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 0.3rem 0; }
+  .modal-loc { color: var(--ink-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1.2rem 0; }
+  .modal-item { background: var(--cream); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
+  .modal-item-label { font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .modal-item-val { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+  .modal-facilities { margin: 1rem 0; }
+  .modal-facilities h4 { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+  .facility-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .facility-item {
+    background: var(--tag-bg);
+    color: var(--gold-dark);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 50px;
+  }
+  .modal-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.2rem;
+    transition: background 0.2s;
+  }
+  .modal-btn:hover { background: var(--gold-dark); }
+
+  /* PAGINATION */
+  .pagination { display: flex; justify-content: center; gap: 0.5rem; padding: 2rem; flex-wrap: wrap; }
+  .page-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--white);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .page-btn:hover, .page-btn.active {
+    background: var(--gold); color: var(--white); border-color: var(--gold);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3.5rem 1rem 2.5rem; }
+    .search-bar { flex-direction: column; border-radius: 16px; }
+    .search-bar select { max-width: 100%; border-left: none; border-top: 1px solid var(--border); }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .section { padding: 2rem 1rem; }
+    .modal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nest<span>India</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Rent</a></li>
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">New Projects</a></li>
+    <li><a href="#">Agents</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <button class="nav-cta">List Your Home</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">India's finest rental homes</p>
+  <h1>Find your <em>perfect home</em><br>anywhere in India</h1>
+  <p>Discover beautifully curated rental homes with verified owners, seamless tours, and transparent pricing — across 15 cities.</p>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search by city, locality or building…" id="searchInput" oninput="filterProperties()">
+    <select id="cityFilter" onchange="filterProperties()">
+      <option value="">All Cities</option>
+      <option>Bengaluru</option>
+      <option>Mumbai</option>
+      <option>Delhi NCR</option>
+      <option>Hyderabad</option>
+      <option>Chennai</option>
+      <option>Pune</option>
+      <option>Kolkata</option>
+      <option>Jaipur</option>
+      <option>Ahmedabad</option>
+      <option>Kochi</option>
+      <option>Chandigarh</option>
+      <option>Coimbatore</option>
+    </select>
+    <button class="search-btn" onclick="filterProperties()">Search Homes</button>
+  </div>
+
+  <div class="hero-stats">
+    <div><span class="hero-stat-num">80+</span><span class="hero-stat-label">Homes Listed</span></div>
+    <div><span class="hero-stat-num">15</span><span class="hero-stat-label">Cities Covered</span></div>
+    <div><span class="hero-stat-num">4.8★</span><span class="hero-stat-label">Average Rating</span></div>
+    <div><span class="hero-stat-num">2,400+</span><span class="hero-stat-label">Happy Tenants</span></div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <span class="filter-label">Type:</span>
+  <button class="filter-chip active" onclick="applyFilter(this,'type','')">All</button>
+  <button class="filter-chip" onclick="applyFilter(this,'type','Apartment')">Apartment</button>
+  <button class="filter-chip" onclick="applyFilter(this,'type','Villa')">Villa</button>
+  <button class="filter-chip" onclick="applyFilter(this,'type','Independent House')">Independent House</button>
+  <button class="filter-chip" onclick="applyFilter(this,'type','Penthouse')">Penthouse</button>
+  <button class="filter-chip" onclick="applyFilter(this,'type','Studio')">Studio</button>
+  &nbsp;
+  <span class="filter-label">Budget:</span>
+  <button class="filter-chip" onclick="applyBudget(this, 0, 20000)">Under ₹20K</button>
+  <button class="filter-chip" onclick="applyBudget(this, 20000, 50000)">₹20K–50K</button>
+  <button class="filter-chip" onclick="applyBudget(this, 50000, 100000)">₹50K–1L</button>
+  <button class="filter-chip" onclick="applyBudget(this, 100000, 999999)">Above ₹1L</button>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Featured Homes</div>
+      <div class="section-sub" id="resultCount">Showing all 80 properties</div>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="prop-grid" id="propertyGrid"></div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- BROWSE BY CITY -->
+<div style="background: var(--cream-dark); padding: 3rem 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Browse by City</div>
+        <div class="section-sub">Explore homes in India's most vibrant cities</div>
+      </div>
+    </div>
+    <div class="city-grid">
+      <div class="city-pill" onclick="quickCity('Bengaluru')"><span class="city-pill-emoji">🌿</span><div class="city-pill-name">Bengaluru</div><div class="city-pill-count">14 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Mumbai')"><span class="city-pill-emoji">🌊</span><div class="city-pill-name">Mumbai</div><div class="city-pill-count">12 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Delhi NCR')"><span class="city-pill-emoji">🏛️</span><div class="city-pill-name">Delhi NCR</div><div class="city-pill-count">11 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Hyderabad')"><span class="city-pill-emoji">💎</span><div class="city-pill-name">Hyderabad</div><div class="city-pill-count">9 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Chennai')"><span class="city-pill-emoji">🌴</span><div class="city-pill-name">Chennai</div><div class="city-pill-count">8 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Pune')"><span class="city-pill-emoji">🎓</span><div class="city-pill-name">Pune</div><div class="city-pill-count">8 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Kolkata')"><span class="city-pill-emoji">🎨</span><div class="city-pill-name">Kolkata</div><div class="city-pill-count">7 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Jaipur')"><span class="city-pill-emoji">🏰</span><div class="city-pill-name">Jaipur</div><div class="city-pill-count">5 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Kochi')"><span class="city-pill-emoji">⛵</span><div class="city-pill-name">Kochi</div><div class="city-pill-count">4 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Ahmedabad')"><span class="city-pill-emoji">🪁</span><div class="city-pill-name">Ahmedabad</div><div class="city-pill-count">4 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Chandigarh')"><span class="city-pill-emoji">🌸</span><div class="city-pill-name">Chandigarh</div><div class="city-pill-count">3 homes</div></div>
+      <div class="city-pill" onclick="quickCity('Coimbatore')"><span class="city-pill-emoji">🌄</span><div class="city-pill-name">Coimbatore</div><div class="city-pill-count">3 homes</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="contact-section">
+  <h2>Ready to move into your dream home?</h2>
+  <p>Talk to our property experts for free consultation and site visits across all cities.</p>
+  <div class="contact-btns">
+    <button class="btn-gold">📞 Call Us: 1800-123-NEST</button>
+    <button class="btn-outline">💬 WhatsApp</button>
+  </div>
+</div>
+
+<footer>
+  © 2024 NestIndia Realty Pvt. Ltd. &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; Made with ❤️ in India
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <img id="modalImg" class="modal-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-loc" id="modalLoc"></div>
+      <div class="modal-grid" id="modalGrid"></div>
+      <div class="modal-facilities">
+        <h4>Facilities & Amenities</h4>
+        <div class="facility-grid" id="modalFacilities"></div>
+      </div>
+      <button class="modal-btn" onclick="closeModalDirect()">📞 Schedule a Visit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const imgBase = "";
+const HOMES = [
+  // ======= BENGALURU (14) =======
+  { id:1, name:"Serene 3BHK in Indiranagar", city:"Bengaluru", locality:"Indiranagar, 1st Stage", type:"Apartment", price:55000, beds:3, baths:2, sqft:1450, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/bengaluru-indiranagar/600/400", tags:["Metro Nearby","Furnished","Pet Friendly"], facilities:["Swimming Pool","Gymnasium","24×7 Security","Power Backup","Club House","Car Parking","Wi-Fi Ready","Intercom","Children Play Area"], desc:"Stunning 3BHK with wooden flooring, modular kitchen and stunning garden view in the heart of Indiranagar." },
+  { id:2, name:"Luxury Villa in Whitefield", city:"Bengaluru", locality:"Whitefield, EPIP Zone", type:"Villa", price:120000, beds:4, baths:4, sqft:3200, rating:4.8, badge:"New", img:"https://picsum.photos/seed/whitefield-villa/600/400", tags:["Garden","Gated Community","Smart Home"], facilities:["Private Garden","Home Theatre","Swimming Pool","Servant Quarters","Smart Automation","Solar Panels","EV Charging","CCTV"], desc:"An exquisite 4BHK villa with private garden, home theatre and smart home automation in Whitefield." },
+  { id:3, name:"Cosy Studio in Koramangala", city:"Bengaluru", locality:"Koramangala, 5th Block", type:"Studio", price:18000, beds:1, baths:1, sqft:480, rating:4.7, badge:"", img:"https://picsum.photos/seed/koramangala-studio/600/400", tags:["Fully Furnished","Metro Nearby"], facilities:["24×7 Security","Wi-Fi Ready","Power Backup","Elevator"], desc:"Compact, fully furnished studio in prime Koramangala. Perfect for working professionals." },
+  { id:4, name:"Spacious 2BHK in HSR Layout", city:"Bengaluru", locality:"HSR Layout, Sector 4", type:"Apartment", price:32000, beds:2, baths:2, sqft:1100, rating:4.8, badge:"", img:"https://picsum.photos/seed/hsr-layout-2bhk/600/400", tags:["Semi-Furnished","Gym Access"], facilities:["Gymnasium","Power Backup","Car Parking","Security","Children Play Area"], desc:"Well-ventilated 2BHK in the tech hub of HSR Layout with gym, power backup and covered parking." },
+  { id:5, name:"Penthouse in UB City Area", city:"Bengaluru", locality:"MG Road, Shanthala Nagar", type:"Penthouse", price:185000, beds:4, baths:4, sqft:4100, rating:5.0, badge:"Featured", img:"https://picsum.photos/seed/mg-road-penthouse/600/400", tags:["Sky Pool","City View","Concierge"], facilities:["Infinity Pool","Concierge Service","Valet Parking","Private Terrace","High-Speed Elevator","Home Automation","Butler Service"], desc:"Ultra-luxury penthouse with panoramic Bengaluru skyline views, private rooftop terrace and premium finishes." },
+  { id:6, name:"3BHK in JP Nagar", city:"Bengaluru", locality:"JP Nagar, Phase 6", type:"Apartment", price:38000, beds:3, baths:2, sqft:1380, rating:4.6, badge:"", img:"https://picsum.photos/seed/jp-nagar-3bhk/600/400", tags:["Quiet Locality","Garden View"], facilities:["Power Backup","Gymnasium","Car Parking","Intercom","24×7 Security"], desc:"Airy 3BHK with garden-facing balcony in the serene JP Nagar neighbourhood." },
+  { id:7, name:"Modern 1BHK in Bellandur", city:"Bengaluru", locality:"Bellandur, Outer Ring Road", type:"Apartment", price:22000, beds:1, baths:1, sqft:620, rating:4.5, badge:"New", img:"https://picsum.photos/seed/bellandur-1bhk/600/400", tags:["IT Hub","Furnished"], facilities:["Co-Working Space","Gym","Security","Wi-Fi Ready"], desc:"Compact and modern 1BHK near Outer Ring Road — perfect for tech professionals at nearby MNCs." },
+  { id:8, name:"Independent House in Jayanagar", city:"Bengaluru", locality:"Jayanagar, 4th Block", type:"Independent House", price:70000, beds:4, baths:3, sqft:2600, rating:4.7, badge:"", img:"https://picsum.photos/seed/jayanagar-house/600/400", tags:["Vastu","Terrace Garden","No Society Rules"], facilities:["Bore-well Water","Generator Backup","Open Terrace","Pooja Room","Separate Servant Room"], desc:"Traditional 4BHK independent house with spacious terrace garden and bore-well water in old Jayanagar." },
+  { id:9, name:"2BHK in Marathahalli", city:"Bengaluru", locality:"Marathahalli, Bridge Road", type:"Apartment", price:26000, beds:2, baths:2, sqft:980, rating:4.4, badge:"", img:"https://picsum.photos/seed/marathahalli-2bhk/600/400", tags:["Affordable","Metro Nearby"], facilities:["Power Backup","Parking","Security"], desc:"Budget-friendly 2BHK near Marathahalli Bridge with easy commute to IT parks." },
+  { id:10, name:"Luxury 3BHK in Hebbal", city:"Bengaluru", locality:"Hebbal, Lake Road", type:"Apartment", price:68000, beds:3, baths:3, sqft:1850, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/hebbal-lake/600/400", tags:["Lake View","Clubhouse","Furnished"], facilities:["Lake View","Clubhouse","Swimming Pool","Jogging Track","Mini Theatre","Gym","24×7 Security","Concierge"], desc:"Breathtaking lake-facing 3BHK with premium furnishings, clubhouse and full amenity complex in Hebbal." },
+  { id:11, name:"2BHK in Electronic City", city:"Bengaluru", locality:"Electronic City, Phase 1", type:"Apartment", price:19500, beds:2, baths:1, sqft:850, rating:4.3, badge:"", img:"https://picsum.photos/seed/electronic-city/600/400", tags:["Affordable","IT Park Nearby"], facilities:["Power Backup","Parking","Lift","Security"], desc:"Practical 2BHK at a great value near the Electronic City IT corridor." },
+  { id:12, name:"4BHK Row House in Sarjapur", city:"Bengaluru", locality:"Sarjapur Road, Carmelram", type:"Independent House", price:88000, beds:4, baths:4, sqft:2900, rating:4.8, badge:"New", img:"https://picsum.photos/seed/sarjapur-rowhouse/600/400", tags:["Row House","Gated Community","Kids Zone"], facilities:["Gated Community","Swimming Pool","Kids Zone","Community Hall","CCTV","Garden"], desc:"Premium 4BHK row house in a serene gated community near Sarjapur with all modern amenities." },
+  { id:13, name:"Studio in BTM Layout", city:"Bengaluru", locality:"BTM Layout, 2nd Stage", type:"Studio", price:14000, beds:1, baths:1, sqft:400, rating:4.2, badge:"", img:"https://picsum.photos/seed/btm-studio/600/400", tags:["Budget","Fully Furnished"], facilities:["Wi-Fi","Security","Elevator"], desc:"Smart, furnished studio in busy BTM Layout — great for solo professionals on a budget." },
+  { id:14, name:"3BHK Villa in Yelahanka", city:"Bengaluru", locality:"Yelahanka, New Town", type:"Villa", price:75000, beds:3, baths:3, sqft:2200, rating:4.6, badge:"", img:"https://picsum.photos/seed/yelahanka-villa/600/400", tags:["Airport Nearby","Private Garden"], facilities:["Private Garden","Car Parking","Generator","Bore-well","Security"], desc:"Roomy villa near Kempegowda Airport with private garden and quiet neighbourhood ambiance." },
+
+  // ======= MUMBAI (12) =======
+  { id:15, name:"Sea-View 2BHK in Bandra West", city:"Mumbai", locality:"Bandra West, Pali Hill", type:"Apartment", price:95000, beds:2, baths:2, sqft:1050, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/bandra-seaview/600/400", tags:["Sea View","Celebrity Locality","Furnished"], facilities:["Sea View Balcony","Concierge","Gymnasium","24×7 Security","Reserved Parking"], desc:"Stunning sea-view apartment on the iconic Pali Hill, Bandra — where Bollywood meets the Arabian Sea." },
+  { id:16, name:"1BHK in Powai", city:"Mumbai", locality:"Powai, Hiranandani Gardens", type:"Apartment", price:42000, beds:1, baths:1, sqft:680, rating:4.7, badge:"", img:"https://picsum.photos/seed/powai-1bhk/600/400", tags:["Lake View","IT Hub","Furnished"], facilities:["Clubhouse","Swimming Pool","Jogging Track","Security"], desc:"Tastefully done 1BHK in Hiranandani Gardens with Powai lake view and excellent connectivity." },
+  { id:17, name:"3BHK in Worli Sea Face", city:"Mumbai", locality:"Worli, Sea Face Road", type:"Apartment", price:165000, beds:3, baths:3, sqft:1800, rating:5.0, badge:"Featured", img:"https://picsum.photos/seed/worli-seaface/600/400", tags:["Sea Face","Premium","Fully Furnished"], facilities:["Panoramic Sea View","Concierge","Valet","Gym","Pool","High-Speed Elevator"], desc:"Ultimate luxury — panoramic Arabian Sea views from this exquisitely designed 3BHK on Worli Sea Face." },
+  { id:18, name:"2BHK in Andheri West", city:"Mumbai", locality:"Andheri West, Four Bungalows", type:"Apartment", price:55000, beds:2, baths:2, sqft:1020, rating:4.6, badge:"New", img:"https://picsum.photos/seed/andheri-west/600/400", tags:["Metro Nearby","Fully Furnished"], facilities:["Car Parking","Gym","Power Backup","Security","Elevator"], desc:"Modern 2BHK in Four Bungalows with metro connectivity and brand-new modular kitchen." },
+  { id:19, name:"Studio in Lower Parel", city:"Mumbai", locality:"Lower Parel, Peninsula Business Park", type:"Studio", price:35000, beds:1, baths:1, sqft:520, rating:4.5, badge:"", img:"https://picsum.photos/seed/lower-parel-studio/600/400", tags:["Business Hub","Furnished"], facilities:["Rooftop Gym","Co-Working Space","Security","High-Speed Wi-Fi"], desc:"Sleek studio in the heart of Mumbai's new business district — walk to work, restaurants, and entertainment." },
+  { id:20, name:"4BHK Penthouse in Juhu", city:"Mumbai", locality:"Juhu, JVPD Scheme", type:"Penthouse", price:280000, beds:4, baths:4, sqft:4500, rating:5.0, badge:"Featured", img:"https://picsum.photos/seed/juhu-penthouse/600/400", tags:["Beachside","Rooftop Infinity Pool","Bollywood Locality"], facilities:["Infinity Pool","Private Terrace","Home Theatre","Smart Home","Valet","Chef's Kitchen","Gym"], desc:"Once-in-a-lifetime — a 4BHK penthouse just steps from Juhu Beach with private infinity pool and sunset views." },
+  { id:21, name:"2BHK in Thane West", city:"Mumbai", locality:"Thane West, Pokhran Road", type:"Apartment", price:32000, beds:2, baths:2, sqft:950, rating:4.4, badge:"", img:"https://picsum.photos/seed/thane-west/600/400", tags:["Value","Metro Nearby","Semi-Furnished"], facilities:["Swimming Pool","Gym","Kids Zone","Security","Parking"], desc:"Great-value 2BHK in Thane's booming suburb with metro access and full amenity complex." },
+  { id:22, name:"3BHK in Navi Mumbai", city:"Mumbai", locality:"Navi Mumbai, Vashi Sector 15", type:"Apartment", price:48000, beds:3, baths:2, sqft:1350, rating:4.5, badge:"New", img:"https://picsum.photos/seed/navi-mumbai/600/400", tags:["Planned City","Spacious"], facilities:["24×7 Security","Gym","Parking","Power Backup","Park Access"], desc:"Spacious 3BHK in Navi Mumbai's well-planned Vashi sector with abundant green spaces and cleanliness." },
+  { id:23, name:"1BHK in Mulund West", city:"Mumbai", locality:"Mulund West, LBS Road", type:"Apartment", price:24000, beds:1, baths:1, sqft:580, rating:4.3, badge:"", img:"https://picsum.photos/seed/mulund-1bhk/600/400", tags:["Budget","Furnished"], facilities:["Parking","Security","Lift"], desc:"Affordable and well-maintained 1BHK in suburban Mulund — ideal for young professionals." },
+  { id:24, name:"Independent House in Borivali", city:"Mumbai", locality:"Borivali West, IC Colony", type:"Independent House", price:58000, beds:3, baths:3, sqft:1700, rating:4.5, badge:"", img:"https://picsum.photos/seed/borivali-house/600/400", tags:["Forest Nearby","Quiet","Vastu"], facilities:["Terrace","Generator","Bore-well","Parking"], desc:"Peaceful 3BHK independent house near Sanjay Gandhi National Park — fresh air, quiet streets, greenery." },
+  { id:25, name:"2BHK in Goregaon East", city:"Mumbai", locality:"Goregaon East, Film City Road", type:"Apartment", price:38000, beds:2, baths:2, sqft:870, rating:4.4, badge:"", img:"https://picsum.photos/seed/goregaon-2bhk/600/400", tags:["Metro Access","Furnished"], facilities:["Gym","Power Backup","Security","Parking","Elevator"], desc:"Well-connected 2BHK near Film City with metro access and freshly renovated interiors." },
+  { id:26, name:"3BHK in Santacruz East", city:"Mumbai", locality:"Santacruz East, Vakola", type:"Apartment", price:72000, beds:3, baths:2, sqft:1400, rating:4.7, badge:"New", img:"https://picsum.photos/seed/santacruz-3bhk/600/400", tags:["Airport Nearby","Furnished"], facilities:["Gym","24×7 Security","Elevator","Parking","Intercom"], desc:"Premium 3BHK near Mumbai Airport — ideally suited for frequent travellers and business executives." },
+
+  // ======= DELHI NCR (11) =======
+  { id:27, name:"3BHK in DLF Cyber City", city:"Delhi NCR", locality:"Gurgaon, DLF Phase 2", type:"Apartment", price:65000, beds:3, baths:3, sqft:1750, rating:4.8, badge:"Featured", img:"https://picsum.photos/seed/dlf-cybercity/600/400", tags:["IT Hub","Gated","Furnished"], facilities:["Swimming Pool","Gym","24×7 Security","Club House","Kids Play Area","Visitor Parking"], desc:"Sophisticated 3BHK in DLF's premium township, steps from Cyber City offices and world-class malls." },
+  { id:28, name:"4BHK Villa in Vasant Kunj", city:"Delhi NCR", locality:"Delhi, Vasant Kunj D Block", type:"Villa", price:150000, beds:4, baths:4, sqft:3800, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/vasant-kunj-villa/600/400", tags:["Green Zone","Upscale","Servant Quarter"], facilities:["Private Garden","Servant Room","Generator","Swimming Pool","Smart Home","CCTV"], desc:"Grand 4BHK villa in Delhi's most sought-after green enclave with manicured garden and servant quarters." },
+  { id:29, name:"2BHK in Sector 62 Noida", city:"Delhi NCR", locality:"Noida, Sector 62", type:"Apartment", price:27000, beds:2, baths:2, sqft:950, rating:4.4, badge:"New", img:"https://picsum.photos/seed/noida-sector62/600/400", tags:["IT Park","Metro","Affordable"], facilities:["Power Backup","Gym","Security","Parking"], desc:"Practical and airy 2BHK in Noida's IT belt — walk to the metro and multiple tech campuses." },
+  { id:30, name:"Penthouse in Golf Course Road", city:"Delhi NCR", locality:"Gurgaon, Golf Course Road", type:"Penthouse", price:220000, beds:4, baths:4, sqft:5000, rating:5.0, badge:"Featured", img:"https://picsum.photos/seed/golf-course-penthouse/600/400", tags:["Golf Course View","Ultra Luxury","Smart Home"], facilities:["Rooftop Pool","Golf Course View","Chef's Kitchen","Butler","Concierge","EV Charging","Home Cinema"], desc:"The crown jewel of Gurgaon — a breathtaking penthouse overlooking the Golf Course with top-tier amenities." },
+  { id:31, name:"3BHK in Rohini", city:"Delhi NCR", locality:"Delhi, Rohini Sector 7", type:"Apartment", price:35000, beds:3, baths:2, sqft:1250, rating:4.3, badge:"", img:"https://picsum.photos/seed/rohini-3bhk/600/400", tags:["Metro Nearby","Spacious"], facilities:["Lift","Security","Parking","Generator"], desc:"Bright and spacious 3BHK in Delhi's Rohini sector — great connectivity and family-friendly neighbourhood." },
+  { id:32, name:"Studio in Hauz Khas", city:"Delhi NCR", locality:"Delhi, Hauz Khas Village", type:"Studio", price:28000, beds:1, baths:1, sqft:450, rating:4.7, badge:"New", img:"https://picsum.photos/seed/hauz-khas-studio/600/400", tags:["Trendy Locality","Furnished","Cafe Culture"], facilities:["Wi-Fi Ready","Security","Bike Parking"], desc:"Ultra-cool furnished studio in the bohemian Hauz Khas Village — surrounded by cafes, art galleries and history." },
+  { id:33, name:"2BHK in Dwarka", city:"Delhi NCR", locality:"Delhi, Dwarka Sector 12", type:"Apartment", price:22000, beds:2, baths:1, sqft:870, rating:4.2, badge:"", img:"https://picsum.photos/seed/dwarka-2bhk/600/400", tags:["Budget","Metro Nearby","Spacious"], facilities:["Parking","Lift","Security"], desc:"Affordable 2BHK in well-planned Dwarka with easy metro access and all essential amenities." },
+  { id:34, name:"4BHK in Greater Noida West", city:"Delhi NCR", locality:"Greater Noida West, Gaur City", type:"Apartment", price:42000, beds:4, baths:3, sqft:2100, rating:4.5, badge:"New", img:"https://picsum.photos/seed/greater-noida/600/400", tags:["Large Format","Gated","Club House"], facilities:["Olympic Pool","Badminton Court","Gym","Cricket Net","Security","Smart Metering"], desc:"Sprawling 4BHK in Gaur City's sports-centric township — a city within a city, perfect for large families." },
+  { id:35, name:"3BHK in Indirapuram", city:"Delhi NCR", locality:"Ghaziabad, Indirapuram", type:"Apartment", price:31000, beds:3, baths:2, sqft:1320, rating:4.4, badge:"", img:"https://picsum.photos/seed/indirapuram-3bhk/600/400", tags:["Value","Semi-Furnished","Metro Nearby"], facilities:["Power Backup","Gym","Pool","Security","Kids Zone"], desc:"Well-maintained 3BHK in Indirapuram's residential complex with pool, gym and metro connectivity." },
+  { id:36, name:"2BHK in Faridabad Sector 28", city:"Delhi NCR", locality:"Faridabad, Sector 28", type:"Apartment", price:18000, beds:2, baths:1, sqft:780, rating:4.1, badge:"", img:"https://picsum.photos/seed/faridabad-2bhk/600/400", tags:["Budget","Vastu"], facilities:["Parking","Lift","Generator"], desc:"Affordable 2BHK in Faridabad — ideal for families looking for a quiet, value-for-money rental." },
+  { id:37, name:"Independent House in Green Park", city:"Delhi NCR", locality:"Delhi, Green Park Extension", type:"Independent House", price:95000, beds:4, baths:4, sqft:3200, rating:4.8, badge:"Featured", img:"https://picsum.photos/seed/green-park-house/600/400", tags:["South Delhi","Premium","Terrace"], facilities:["Private Terrace","Generator","Servant Room","CCTV","Car Parking","Bore-well"], desc:"Stately 4-bedroom home in prime South Delhi's Green Park with a private terrace and butler's room." },
+
+  // ======= HYDERABAD (9) =======
+  { id:38, name:"3BHK in Gachibowli", city:"Hyderabad", locality:"Gachibowli, Financial District", type:"Apartment", price:45000, beds:3, baths:2, sqft:1500, rating:4.7, badge:"Featured", img:"https://picsum.photos/seed/gachibowli-3bhk/600/400", tags:["IT Hub","Furnished","Gated"], facilities:["Swimming Pool","Gym","24×7 Security","Club House","Jogging Track","Power Backup"], desc:"Premier 3BHK near the Financial District with plush interiors and full amenity block in Gachibowli." },
+  { id:39, name:"Villa in Jubilee Hills", city:"Hyderabad", locality:"Jubilee Hills, Road No. 36", type:"Villa", price:180000, beds:5, baths:5, sqft:5500, rating:5.0, badge:"Featured", img:"https://picsum.photos/seed/jubilee-hills-villa/600/400", tags:["Elite Locality","Private Pool","Smart Home"], facilities:["Private Pool","Jacuzzi","Smart Home","Solar","Servant Quarters","Gym Room","CCTV"], desc:"An iconic 5-bedroom villa in Jubilee Hills — Hyderabad's most prestigious address with private pool and smart tech." },
+  { id:40, name:"2BHK in Kondapur", city:"Hyderabad", locality:"Kondapur, Botanical Garden Road", type:"Apartment", price:28000, beds:2, baths:2, sqft:1000, rating:4.5, badge:"New", img:"https://picsum.photos/seed/kondapur-2bhk/600/400", tags:["IT Corridor","Metro Nearby","Furnished"], facilities:["Power Backup","Security","Car Parking","Gym","Elevator"], desc:"Neat and modern 2BHK in Kondapur's IT corridor — close to Mindspace Tech Park and city metro." },
+  { id:41, name:"Studio in Banjara Hills", city:"Hyderabad", locality:"Banjara Hills, Road No. 10", type:"Studio", price:22000, beds:1, baths:1, sqft:500, rating:4.6, badge:"", img:"https://picsum.photos/seed/banjara-hills-studio/600/400", tags:["Premium Locality","Furnished"], facilities:["Security","Parking","Wi-Fi Ready","Power Backup"], desc:"Chic studio in the upscale Banjara Hills — an address that speaks volumes in itself." },
+  { id:42, name:"4BHK in Manikonda", city:"Hyderabad", locality:"Manikonda, Puppalguda Road", type:"Apartment", price:60000, beds:4, baths:3, sqft:2400, rating:4.6, badge:"New", img:"https://picsum.photos/seed/manikonda-4bhk/600/400", tags:["Spacious","Gated","Club House"], facilities:["Club House","Olympic Pool","Multipurpose Court","Gym","Security","Kids Park"], desc:"Expansive 4BHK in Manikonda township with Olympic pool and sports facilities — ideal for large families." },
+  { id:43, name:"2BHK in Kukatpally", city:"Hyderabad", locality:"Kukatpally, KPHB Colony", type:"Apartment", price:18000, beds:2, baths:1, sqft:820, rating:4.2, badge:"", img:"https://picsum.photos/seed/kukatpally-2bhk/600/400", tags:["Budget","Metro Nearby"], facilities:["Parking","Lift","Security","Power Backup"], desc:"Budget-friendly 2BHK near Kukatpally Metro — great for students and young professionals." },
+  { id:44, name:"3BHK in Kokapet", city:"Hyderabad", locality:"Kokapet, ORR Corridor", type:"Apartment", price:55000, beds:3, baths:3, sqft:1780, rating:4.8, badge:"Featured", img:"https://picsum.photos/seed/kokapet-3bhk/600/400", tags:["New Development","Luxury","ORR Access"], facilities:["Rooftop Lounge","Infinity Pool","Gym","EV Charging","Smart Security","Co-Working Space"], desc:"Brand new 3BHK on Hyderabad's Outer Ring Road corridor — the city's fastest-growing luxury zone." },
+  { id:45, name:"Independent House in Sainikpuri", city:"Hyderabad", locality:"Sainikpuri, Defence Colony", type:"Independent House", price:35000, beds:3, baths:2, sqft:1600, rating:4.4, badge:"", img:"https://picsum.photos/seed/sainikpuri-house/600/400", tags:["Quiet","Green Area","Vastu"], facilities:["Open Garden","Car Parking","Generator","Bore-well"], desc:"Calm and green 3BHK independent house in Sainikpuri's defence colony — perfect for retired families." },
+  { id:46, name:"2BHK in LB Nagar", city:"Hyderabad", locality:"LB Nagar, Metro Station Area", type:"Apartment", price:15000, beds:2, baths:1, sqft:750, rating:4.1, badge:"", img:"https://picsum.photos/seed/lb-nagar-2bhk/600/400", tags:["Affordable","Metro Nearby"], facilities:["Parking","Security","Lift"], desc:"Simple and well-located 2BHK just 300m from LB Nagar Metro — a smart budget choice." },
+
+  // ======= CHENNAI (8) =======
+  { id:47, name:"3BHK in Besant Nagar", city:"Chennai", locality:"Besant Nagar, 5th Avenue", type:"Apartment", price:52000, beds:3, baths:2, sqft:1400, rating:4.8, badge:"Featured", img:"https://picsum.photos/seed/besant-nagar/600/400", tags:["Beach Nearby","Upscale","Furnished"], facilities:["Sea Breeze Balcony","Gym","Security","Parking","Power Backup"], desc:"Elegant 3BHK in Chennai's most coveted beachside suburb — Besant Nagar, just minutes from the sea." },
+  { id:48, name:"Villa in ECR Road", city:"Chennai", locality:"ECR Road, Neelankarai", type:"Villa", price:110000, beds:4, baths:4, sqft:3000, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/ecr-villa-chennai/600/400", tags:["Beachfront Access","Private Garden"], facilities:["Private Garden","Beach Access","CCTV","Generator","Servant Room","Solar Power"], desc:"Gorgeous 4BHK villa on East Coast Road with beach access and a lush private garden." },
+  { id:49, name:"2BHK in OMR Tech Zone", city:"Chennai", locality:"OMR Road, Sholinganallur", type:"Apartment", price:26000, beds:2, baths:2, sqft:980, rating:4.5, badge:"New", img:"https://picsum.photos/seed/omr-techzone/600/400", tags:["IT Hub","Furnished","Metro Nearby"], facilities:["Gym","Power Backup","Security","Car Parking","Club House"], desc:"Smart 2BHK right on the IT corridor of OMR — ideal for software professionals at nearby tech parks." },
+  { id:50, name:"Studio in Nungambakkam", city:"Chennai", locality:"Nungambakkam, College Road", type:"Studio", price:18000, beds:1, baths:1, sqft:430, rating:4.4, badge:"", img:"https://picsum.photos/seed/nungambakkam-studio/600/400", tags:["Upscale Area","Furnished"], facilities:["Security","Power Backup","Elevator","Wi-Fi Ready"], desc:"Compact and cosy studio in the upscale Nungambakkam hub — surrounded by restaurants, banks and offices." },
+  { id:51, name:"4BHK in Adyar", city:"Chennai", locality:"Adyar, Gandhi Nagar", type:"Apartment", price:80000, beds:4, baths:3, sqft:2400, rating:4.7, badge:"New", img:"https://picsum.photos/seed/adyar-4bhk/600/400", tags:["Prime South Chennai","Furnished","River View"], facilities:["Adyar River View","Club House","Pool","Gym","Concierge","24×7 Security"], desc:"Premium 4BHK with Adyar River view in one of South Chennai's most prestigious addresses." },
+  { id:52, name:"2BHK in Anna Nagar", city:"Chennai", locality:"Anna Nagar, 3rd Avenue", type:"Apartment", price:32000, beds:2, baths:2, sqft:1100, rating:4.5, badge:"", img:"https://picsum.photos/seed/anna-nagar-2bhk/600/400", tags:["Well-planned","Metro Nearby"], facilities:["Power Backup","Security","Parking","Lift"], desc:"Well-kept 2BHK in Anna Nagar — one of Chennai's best-planned neighbourhoods with wide roads and parks." },
+  { id:53, name:"Independent House in Kilpauk", city:"Chennai", locality:"Kilpauk, Garden Road", type:"Independent House", price:65000, beds:4, baths:3, sqft:2600, rating:4.6, badge:"", img:"https://picsum.photos/seed/kilpauk-house/600/400", tags:["Quiet Locality","Garden","Old Chennai Charm"], facilities:["Private Garden","Generator","Bore-well","Terrace","Servant Room"], desc:"Heritage-style independent house in Kilpauk's leafy lanes — spacious, quiet and full of old Chennai character." },
+  { id:54, name:"3BHK in Velachery", city:"Chennai", locality:"Velachery, VGP Layout", type:"Apartment", price:38000, beds:3, baths:2, sqft:1350, rating:4.4, badge:"New", img:"https://picsum.photos/seed/velachery-3bhk/600/400", tags:["Metro Nearby","Affordable","Gym"], facilities:["Gym","Power Backup","Security","Parking","Elevator"], desc:"Bright 3BHK near Velachery Metro with gym access — a practical choice for Chennai's south-side commuters." },
+
+  // ======= PUNE (8) =======
+  { id:55, name:"3BHK in Koregaon Park", city:"Pune", locality:"Koregaon Park, Lane No. 5", type:"Apartment", price:58000, beds:3, baths:3, sqft:1650, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/koregaon-park/600/400", tags:["Premium Locality","Furnished","Expat Area"], facilities:["Pool","Gym","Concierge","Security","Club House","Parking"], desc:"Luxurious 3BHK in Pune's most premium address — Koregaon Park, the city's café and culture hub." },
+  { id:56, name:"2BHK in Hinjewadi Phase 1", city:"Pune", locality:"Hinjewadi, Phase 1 IT Park", type:"Apartment", price:24000, beds:2, baths:2, sqft:880, rating:4.5, badge:"", img:"https://picsum.photos/seed/hinjewadi-2bhk/600/400", tags:["IT Hub","Furnished","Affordable"], facilities:["Power Backup","Gym","Security","Parking","Clubhouse"], desc:"Practical 2BHK in Hinjewadi's IT zone — walk or bike to the Phase 1 tech park and save on commutes." },
+  { id:57, name:"Villa in Baner", city:"Pune", locality:"Baner, Sus Road", type:"Villa", price:95000, beds:4, baths:4, sqft:3200, rating:4.8, badge:"New", img:"https://picsum.photos/seed/baner-villa/600/400", tags:["Hillside View","Gated","Private Pool"], facilities:["Private Pool","Garden","Gym","CCTV","EV Charging","Smart Lighting"], desc:"Stunning hillside villa in Baner with Sahyadri hill views, private pool and smart home features." },
+  { id:58, name:"Studio in Camp Area", city:"Pune", locality:"Pune Camp, East Street", type:"Studio", price:15000, beds:1, baths:1, sqft:390, rating:4.3, badge:"", img:"https://picsum.photos/seed/camp-pune-studio/600/400", tags:["Heritage Area","Furnished","Cosmopolitan"], facilities:["Security","Parking","Wi-Fi Ready"], desc:"Vibrant studio in Pune Camp — close to MG Road, cafes, bakeries and the city's colonial-era charm." },
+  { id:59, name:"3BHK in Viman Nagar", city:"Pune", locality:"Viman Nagar, North Main Road", type:"Apartment", price:45000, beds:3, baths:2, sqft:1380, rating:4.6, badge:"New", img:"https://picsum.photos/seed/viman-nagar-3bhk/600/400", tags:["Airport Nearby","Upscale","Furnished"], facilities:["Club House","Pool","Security","Parking","Gym","Kids Zone"], desc:"Upscale 3BHK near Pune Airport in Viman Nagar — a young, vibrant suburb packed with restaurants and malls." },
+  { id:60, name:"2BHK in Wakad", city:"Pune", locality:"Wakad, Wakad Bridge Road", type:"Apartment", price:21000, beds:2, baths:1, sqft:820, rating:4.3, badge:"", img:"https://picsum.photos/seed/wakad-2bhk/600/400", tags:["Affordable","IT Nearby"], facilities:["Power Backup","Security","Parking","Lift"], desc:"Affordable 2BHK near Hinjewadi Phase 3 — a great option for IT professionals on a tight budget." },
+  { id:61, name:"4BHK in Kharadi", city:"Pune", locality:"Kharadi, EON IT Park Area", type:"Apartment", price:62000, beds:4, baths:3, sqft:2000, rating:4.7, badge:"Featured", img:"https://picsum.photos/seed/kharadi-4bhk/600/400", tags:["Tech Hub","Furnished","Gated"], facilities:["Swimming Pool","Squash Court","Gym","24×7 Security","Club House","Concierge"], desc:"Spacious 4BHK near EON IT Park in Kharadi — great for senior tech professionals or families." },
+  { id:62, name:"Independent House in Aundh", city:"Pune", locality:"Aundh, ITI Road", type:"Independent House", price:48000, beds:3, baths:3, sqft:1900, rating:4.5, badge:"", img:"https://picsum.photos/seed/aundh-house/600/400", tags:["Quiet","Green Area","Terrace"], facilities:["Private Terrace","Bore-well","Generator","Garden","Parking"], desc:"Lovely 3BHK independent house in Aundh's tree-lined ITI Road — peaceful yet close to the city." },
+
+  // ======= KOLKATA (7) =======
+  { id:63, name:"3BHK in Ballygunge", city:"Kolkata", locality:"Ballygunge, Gariahat Road", type:"Apartment", price:42000, beds:3, baths:2, sqft:1500, rating:4.7, badge:"Featured", img:"https://picsum.photos/seed/ballygunge-3bhk/600/400", tags:["Heritage Locality","Furnished","Cultural Hub"], facilities:["24×7 Security","Power Backup","Parking","Elevator"], desc:"Classic Kolkata living — a spacious 3BHK in the cultural and intellectual heart of Ballygunge." },
+  { id:64, name:"Villa in New Town", city:"Kolkata", locality:"New Town, Action Area II", type:"Villa", price:85000, beds:4, baths:4, sqft:3000, rating:4.8, badge:"New", img:"https://picsum.photos/seed/newtown-villa/600/400", tags:["Planned Township","Smart City","Gated"], facilities:["Smart Metering","Solar Power","EV Charging","Pool","Gym","CCTV"], desc:"Modern villa in Kolkata's smart satellite city New Town — digital infrastructure meets green living." },
+  { id:65, name:"2BHK in Salt Lake", city:"Kolkata", locality:"Salt Lake, Sector V", type:"Apartment", price:25000, beds:2, baths:2, sqft:1000, rating:4.5, badge:"", img:"https://picsum.photos/seed/salt-lake-2bhk/600/400", tags:["IT Hub","Planned Area","Affordable"], facilities:["Power Backup","Security","Parking","Lift"], desc:"Well-planned 2BHK in Salt Lake Sector V — heart of Kolkata's IT and commercial hub." },
+  { id:66, name:"Studio in Park Street", city:"Kolkata", locality:"Park Street, Camac Street", type:"Studio", price:20000, beds:1, baths:1, sqft:420, rating:4.6, badge:"", img:"https://picsum.photos/seed/park-street-studio/600/400", tags:["Iconic Locality","Furnished","Nightlife"], facilities:["Security","Elevator","Wi-Fi Ready","Power Backup"], desc:"Hip studio on Kolkata's legendary Park Street — restaurants, jazz bars, bookshops at your doorstep." },
+  { id:67, name:"4BHK in Rajarhat", city:"Kolkata", locality:"Rajarhat, Major Arterial Road", type:"Apartment", price:50000, beds:4, baths:3, sqft:2200, rating:4.6, badge:"New", img:"https://picsum.photos/seed/rajarhat-4bhk/600/400", tags:["Spacious","Gated","Club House"], facilities:["Club House","Swimming Pool","Multipurpose Hall","Gym","Security","Kids Park"], desc:"Large 4BHK in Rajarhat's new residential belt — spacious layouts, clean air and excellent amenities." },
+  { id:68, name:"2BHK in Tollygunge", city:"Kolkata", locality:"Tollygunge, Parnashree", type:"Apartment", price:18000, beds:2, baths:1, sqft:840, rating:4.2, badge:"", img:"https://picsum.photos/seed/tollygunge-2bhk/600/400", tags:["Budget","Metro Nearby","Quiet"], facilities:["Security","Parking","Lift"], desc:"Affordable 2BHK near Tollygunge Metro — a quiet and friendly neighbourhood ideal for families." },
+  { id:69, name:"3BHK in Lake Gardens", city:"Kolkata", locality:"Lake Gardens, Prince Anwar Shah Road", type:"Apartment", price:36000, beds:3, baths:2, sqft:1380, rating:4.5, badge:"", img:"https://picsum.photos/seed/lake-gardens-3bhk/600/400", tags:["Lake View","Tree-lined Streets","Quiet"], facilities:["Power Backup","Security","Parking","Elevator"], desc:"Charming 3BHK near Rabindra Sarobar lake — greenery, quiet streets and colonial architecture." },
+
+  // ======= JAIPUR (5) =======
+  { id:70, name:"Heritage Villa near City Palace", city:"Jaipur", locality:"C Scheme, Tilak Marg", type:"Villa", price:75000, beds:4, baths:3, sqft:3500, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/jaipur-heritage-villa/600/400", tags:["Heritage","Rajasthani Architecture","Haveli Style"], facilities:["Courtyard","Jaali Windows","Rooftop Terrace","Traditional Architecture","CCTV","Generator"], desc:"Step back in time — a stunning haveli-style villa near Jaipur's City Palace with ornate Rajasthani architecture." },
+  { id:71, name:"3BHK in Vaishali Nagar", city:"Jaipur", locality:"Vaishali Nagar, Ajmer Road", type:"Apartment", price:28000, beds:3, baths:2, sqft:1300, rating:4.5, badge:"", img:"https://picsum.photos/seed/vaishali-nagar/600/400", tags:["Family Area","Furnished","Shopping Nearby"], facilities:["Power Backup","Gym","Security","Parking","Kids Play Area"], desc:"Spacious 3BHK in Jaipur's most vibrant suburb — surrounded by markets, temples and eateries." },
+  { id:72, name:"2BHK in Malviya Nagar", city:"Jaipur", locality:"Malviya Nagar, Gopalbari", type:"Apartment", price:18000, beds:2, baths:1, sqft:900, rating:4.3, badge:"New", img:"https://picsum.photos/seed/malviya-nagar/600/400", tags:["Affordable","Well-planned"], facilities:["Security","Parking","Lift","Power Backup"], desc:"Neat 2BHK in Malviya Nagar — Jaipur's well-planned locality with excellent market access." },
+  { id:73, name:"Studio in Bani Park", city:"Jaipur", locality:"Bani Park, Subhash Marg", type:"Studio", price:12000, beds:1, baths:1, sqft:380, rating:4.4, badge:"", img:"https://picsum.photos/seed/bani-park-studio/600/400", tags:["Heritage Zone","Furnished","Boutique Area"], facilities:["Security","Wi-Fi Ready","Parking"], desc:"Charming furnished studio in Bani Park — Jaipur's old heritage zone, now a trendy boutique hotel area." },
+  { id:74, name:"5BHK Farmhouse in Jagatpura", city:"Jaipur", locality:"Jagatpura, Sanganer Road", type:"Villa", price:95000, beds:5, baths:4, sqft:6000, rating:4.8, badge:"New", img:"https://picsum.photos/seed/jagatpura-farmhouse/600/400", tags:["Farmhouse","Open Land","Privacy"], facilities:["Private Farm Land","Swimming Pool","Terrace","Bore-well","Generator","Servant Quarters"], desc:"An extraordinary 5BHK farmhouse estate outside Jaipur — perfect for those who want space, privacy and Rajasthan skies." },
+
+  // ======= KOCHI (4) =======
+  { id:75, name:"3BHK Sea-View in Marine Drive", city:"Kochi", locality:"Marine Drive, Wellington Island", type:"Apartment", price:55000, beds:3, baths:2, sqft:1500, rating:4.9, badge:"Featured", img:"https://picsum.photos/seed/marine-drive-kochi/600/400", tags:["Backwater View","Furnished","Walk to Waterfront"], facilities:["Backwater View","Security","Parking","Club House","Gym"], desc:"Breathtaking 3BHK with Arabian Sea and backwater views on Kochi's iconic Marine Drive promenade." },
+  { id:76, name:"Villa in Aluva", city:"Kochi", locality:"Aluva, Perumbavoor Road", type:"Villa", price:45000, beds:4, baths:3, sqft:2800, rating:4.6, badge:"", img:"https://picsum.photos/seed/aluva-villa/600/400", tags:["Kerala Style","Garden","Peaceful"], facilities:["Traditional Courtyard","Garden","Generator","Bore-well","Car Parking"], desc:"Traditional Kerala-style villa in Aluva with a shady courtyard, lush garden and serene surroundings." },
+  { id:77, name:"2BHK in Fort Kochi", city:"Kochi", locality:"Fort Kochi, Princess Street", type:"Apartment", price:30000, beds:2, baths:2, sqft:950, rating:4.7, badge:"New", img:"https://picsum.photos/seed/fort-kochi-2bhk/600/400", tags:["Heritage District","Walk to Chinese Nets","Artistic Vibe"], facilities:["Security","Power Backup","Parking","Balcony"], desc:"Historic 2BHK in Fort Kochi — a stone's throw from the Chinese fishing nets, Dutch colonial buildings and art galleries." },
+  { id:78, name:"Studio in Kakkanad IT Park", city:"Kochi", locality:"Kakkanad, Infopark Road", type:"Studio", price:14000, beds:1, baths:1, sqft:420, rating:4.4, badge:"", img:"https://picsum.photos/seed/kakkanad-studio/600/400", tags:["IT Hub","Furnished","Affordable"], facilities:["Wi-Fi Ready","Security","Power Backup","Elevator"], desc:"Functional furnished studio right next to Infopark, Kochi — the smart choice for IT professionals." },
+
+  // ======= AHMEDABAD (4) =======
+  { id:79, name:"3BHK in Satellite Road", city:"Ahmedabad", locality:"Satellite, Jodhpur Cross Road", type:"Apartment", price:32000, beds:3, baths:2, sqft:1450, rating:4.6, badge:"Featured", img:"https://picsum.photos/seed/satellite-ahmedabad/600/400", tags:["Premium Locality","Furnished","Mall Nearby"], facilities:["Club House","Pool","Gym","Security","Parking","Power Backup"], desc:"Polished 3BHK in Ahmedabad's most premium neighbourhood — Satellite — with clubhouse and pool access." },
+  { id:80, name:"Villa in Shilaj", city:"Ahmedabad", locality:"Shilaj, SG Road Corridor", type:"Villa", price:72000, beds:4, baths:4, sqft:3000, rating:4.7, badge:"New", img:"https://picsum.photos/seed/shilaj-villa/600/400", tags:["Peaceful","Gated","Green"], facilities:["Private Garden","Gymnasium","Swimming Pool","Smart Security","Parking","Solar"], desc:"Tranquil 4BHK villa in Shilaj with lush garden, pool and clean air — a serene escape within the city." },
+];
+
+let filters = { type: '', minPrice: 0, maxPrice: 999999, search: '', city: '' };
+const PAGE_SIZE = 16;
+let currentPage = 1;
+
+function getFiltered() {
+  return HOMES.filter(h => {
+    if (filters.type && h.type !== filters.type) return false;
+    if (h.price < filters.minPrice || h.price > filters.maxPrice) return false;
+    if (filters.city && !h.city.toLowerCase().includes(filters.city.toLowerCase())) return false;
+    const q = filters.search.toLowerCase();
+    if (q && !h.name.toLowerCase().includes(q) && !h.city.toLowerCase().includes(q) && !h.locality.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function renderCards() {
+  const filtered = getFiltered();
+  const start = (currentPage-1)*PAGE_SIZE;
+  const page = filtered.slice(start, start+PAGE_SIZE);
+  const grid = document.getElementById('propertyGrid');
+  grid.innerHTML = '';
+  document.getElementById('resultCount').textContent = `Showing ${filtered.length} of ${HOMES.length} properties`;
+  if(filtered.length===0){ grid.innerHTML='<p style="color:var(--ink-muted);grid-column:1/-1;padding:2rem 0">No properties match your filters. Try adjusting.</p>'; return; }
+  page.forEach(h => {
+    const c = document.createElement('div');
+    c.className='prop-card';
+    c.innerHTML=`
+      <div class="prop-img-wrap">
+        <img src="${imgBase}${h.img}" alt="${h.name}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='https://picsum.photos/seed/home${h.id}/600/400';this.classList.add('loaded')">
+        ${h.badge?`<span class="prop-badge ${h.badge==='Featured'?'featured':''}">${h.badge}</span>`:''}
+        <button class="prop-wishlist" title="Save">♡</button>
+      </div>
+      <div class="prop-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="prop-price">₹${h.price.toLocaleString('en-IN')}<span>/month</span></div>
+          <div class="prop-rating"><span>★</span> ${h.rating}</div>
+        </div>
+        <div class="prop-name">${h.name}</div>
+        <div class="prop-location">${h.locality}</div>
+        <hr class="prop-divider">
+        <div class="prop-amenities">
+          <span class="prop-amenity">🛏 ${h.beds} Beds</span>
+          <span class="prop-amenity">🚿 ${h.baths} Baths</span>
+          <span class="prop-amenity">📐 ${h.sqft.toLocaleString()} sq.ft</span>
+        </div>
+        <div class="prop-tags">${h.tags.map(t=>`<span class="prop-tag">${t}</span>`).join('')}</div>
+      </div>
+    `;
+    c.onclick=()=>openModal(h);
+    grid.appendChild(c);
+  });
+  renderPagination(filtered.length);
+}
+
+function renderPagination(total) {
+  const pages = Math.ceil(total/PAGE_SIZE);
+  const p = document.getElementById('pagination');
+  p.innerHTML='';
+  if(pages<=1)return;
+  const prev=document.createElement('button');
+  prev.className='page-btn'; prev.textContent='←'; prev.onclick=()=>{if(currentPage>1){currentPage--;renderCards();}};
+  p.appendChild(prev);
+  for(let i=1;i<=pages;i++){
+    const b=document.createElement('button');
+    b.className='page-btn'+(i===currentPage?' active':'');
+    b.textContent=i; b.onclick=(()=>{const pg=i;return()=>{currentPage=pg;renderCards();window.scrollTo({top:400,behavior:'smooth'});}})();
+    p.appendChild(b);
+  }
+  const next=document.createElement('button');
+  next.className='page-btn'; next.textContent='→'; next.onclick=()=>{if(currentPage<pages){currentPage++;renderCards();}};
+  p.appendChild(next);
+}
+
+function applyFilter(el, key, val) {
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filters[key]=val; filters.minPrice=0; filters.maxPrice=999999;
+  currentPage=1; renderCards();
+}
+function applyBudget(el,mn,mx){
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filters.minPrice=mn; filters.maxPrice=mx; currentPage=1; renderCards();
+}
+function filterProperties() {
+  filters.search=document.getElementById('searchInput').value;
+  filters.city=document.getElementById('cityFilter').value;
+  currentPage=1; renderCards();
+}
+function quickCity(city) {
+  document.getElementById('cityFilter').value=city;
+  filters.city=city; currentPage=1; renderCards();
+  window.scrollTo({top:300,behavior:'smooth'});
+}
+
+function openModal(h) {
+  const mImg = document.getElementById('modalImg');
+  mImg.style.opacity='0'; mImg.style.transition='opacity 0.3s';
+  mImg.onload = () => { mImg.style.opacity='1'; };
+  mImg.onerror = () => { mImg.src='https://picsum.photos/seed/home'+h.id+'/720/400'; };
+  mImg.src=imgBase+h.img;
+  document.getElementById('modalPrice').textContent='₹'+h.price.toLocaleString('en-IN')+'/month';
+  document.getElementById('modalTitle').textContent=h.name;
+  document.getElementById('modalLoc').textContent='📍 '+h.locality+', '+h.city;
+  document.getElementById('modalGrid').innerHTML=`
+    <div class="modal-item"><div class="modal-item-label">Type</div><div class="modal-item-val">${h.type}</div></div>
+    <div class="modal-item"><div class="modal-item-label">Bedrooms</div><div class="modal-item-val">${h.beds} BHK</div></div>
+    <div class="modal-item"><div class="modal-item-label">Bathrooms</div><div class="modal-item-val">${h.baths}</div></div>
+    <div class="modal-item"><div class="modal-item-label">Area</div><div class="modal-item-val">${h.sqft.toLocaleString()} sq.ft</div></div>
+    <div class="modal-item"><div class="modal-item-label">Rating</div><div class="modal-item-val">★ ${h.rating}/5.0</div></div>
+    <div class="modal-item"><div class="modal-item-label">City</div><div class="modal-item-val">${h.city}</div></div>
+  `;
+  document.getElementById('modalFacilities').innerHTML=h.facilities.map(f=>`<span class="facility-item">${f}</span>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) { if(e.target===document.getElementById('modalOverlay')) closeModalDirect(); }
+function closeModalDirect() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModalDirect(); });
+
+renderCards();
+</script>
+</body>
+</html>
